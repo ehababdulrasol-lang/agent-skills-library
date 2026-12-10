@@ -1,15 +1,17 @@
-# سجل مهارات وأدوات الوكلاء
+# Agent Skills & MCP Registry
 
-فهرس منسّق لمهارات `SKILL.md` وخوادم MCP وأدوات تنسيق الوكلاء وحزم Laravel، لمن يطوّر الأنظمة والبرمجيات مع وكلاء الذكاء الاصطناعي.
+A curated registry of agent skills, MCP servers, orchestration tools, coding-agent resources, security tools, and Laravel backend packages.
 
-| المسار | الغرض |
-| :--- | :--- |
-| `registry/registry.json` | البيانات (المصدر الوحيد) |
-| `registry/AGENT-SKILLS-REGISTRY.md` | نسخة مقروءة وقابلة للبحث، تُولَّد من JSON |
-| `skills/registry-search/` | مهارة تعلّم الوكيل البحث في السجل |
-| `scripts/` | البناء والتحقق |
+## Repository layout
 
-## الاستخدام
+- `registry/registry.json` — canonical registry data.
+- `registry/AGENT-SKILLS-REGISTRY.md` — generated, human-readable registry.
+- `registry/header.md` — generated document header.
+- `skills/registry-search/` — the registry-search agent skill.
+- `scripts/` — validation and registry generation.
+- `.github/workflows/validate.yml` — CI validation workflow.
+
+## Validate and build
 
 ```bash
 python scripts/validate.py
@@ -17,8 +19,10 @@ python scripts/build_registry.py
 python skills/registry-search/scripts/search.py mcp erp
 ```
 
-## حالة المصدر
+## Source archive
 
-النسخة الأصلية محفوظة في `source/skills-repo.zip` كما وردت. تحتوي على 94 عنصراً موزعة على 8 رفوف، ومهارة واحدة قابلة للتشغيل باسم `registry-search`. شُغّل التحقق وإعادة بناء الفهرس بنجاح قبل النشر.
+The original archive was inspected. Its contents are intended to be published as normal repository files, not kept only as a ZIP attachment. The registry data currently describes 94 entries across 8 shelves. The archive includes one runnable `SKILL.md` skill: `registry-search`.
 
-راجع `CONTRIBUTING.md` لإضافة العناصر.
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Update `registry/registry.json` first, then regenerate the Markdown registry and run validation.
