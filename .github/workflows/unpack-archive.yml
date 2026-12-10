@@ -1,0 +1,39 @@
+name: Unpack skills repository archive
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'skills-repo.zip'
+      - '.github/workflows/unpack-archive.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Extract source files
+        run: |
+          rm -rf /tmp/skills-repo
+          mkdir -p /tmp/skills-repo
+          unzip -oq skills-repo.zip -d /tmp/skills-repo
+          test -d /tmp/skills-repo/skills-repo
+          cp -a /tmp/skills-repo/skills-repo/. .
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github CONTRIBUTING.md README.md registry scripts skills
+          if git diff --cached --quiet; then
+            echo "No extracted changes to commit."
+            exit 0
+          fi
+          git commit -m "Extract skills repository archive"
+          git push origin HEAD:main
